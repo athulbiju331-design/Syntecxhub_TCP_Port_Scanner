@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>TCP Port Scanner</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>TCP Port Scanner</h1>
+
+        <form method="POST">
+
+            <input type="text" name="target" placeholder="Target IP" required>
+
+            <input type="number" name="start_port" placeholder="Start Port" required>
+
+            <input type="number" name="end_port" placeholder="End Port" required>
+
+            <button type="submit">Scan</button>
+
+        </form>
+
+        {% if results is not none %}
+
+        <h2>Scan Results</h2>
+
+        <table>
+
+            <tr>
+                <th>Port</th>
+                <th>Service</th>
+            </tr>
+
+            {% if results %}
+
+                {% for port, service in results %}
+
+                <tr>
+                    <td>{{ port }}</td>
+                    <td>{{ service }}</td>
+                </tr>
+
+                {% endfor %}
+
+            {% else %}
+
+                <tr>
+                    <td colspan="2">No Open Ports Found</td>
+                </tr>
+
+            {% endif %}
+
+        </table>
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>
